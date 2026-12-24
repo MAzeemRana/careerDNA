@@ -1,0 +1,44 @@
+{
+    "routes": [
+        {
+            "path": "/",
+            "title": "RAFA Associates — Find your next right role"
+        },
+        {
+            "path": "/jobs",
+            "title": "Browse jobs — RAFA Associates"
+        },
+        {
+            "path": "/jobs/:id",
+            "title": "Job details — RAFA Associates"
+        },
+        {
+            "path": "/about",
+            "title": "About — RAFA Associates"
+        },
+        {
+            "path": "/contact",
+            "title": "Contact — RAFA Associates"
+        },
+        {
+            "path": "/career-path",
+            "title": "Career path — RAFA Associates"
+        },
+        {
+            "path": "/jobseekers",
+            "title": "Job seekers — RAFA Associates"
+        },
+        {
+            "path": "/saved",
+            "title": "Saved jobs — RAFA Associates"
+        },
+        {
+            "path": "/login",
+            "title": "Log in — RAFA Associates"
+        },
+        {
+            "path": "/signup",
+            "title": "Create account — RAFA Associates"
+        }
+    ]
+}
