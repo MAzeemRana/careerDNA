@@ -5,6 +5,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { Menu, X, ChevronDown, LogOut } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useAuth } from './AuthProvider';
+import ThemeToggle from './ThemeToggle';
 
 const links = [
   ['Home', '/'], ['Jobs', '/jobs'], ['Jobseekers', '/jobseekers'], ['Career path', '/career-path'], ['About', '/about']
@@ -71,6 +72,7 @@ export default function SiteHeader() {
       <nav className={`main-nav${open ? ' nav-open' : ''}`} aria-label="Main navigation">
         {links.map(([label, href]) => <Link key={href} href={href} className={path === href ? 'active' : ''} aria-current={path === href ? 'page' : undefined} onClick={close}>{label}</Link>)}
         <Link href="/saved" className="saved-nav" onClick={close}>Saved jobs</Link>
+        <ThemeToggle />
         <AccountMenu onNavigate={close} />
         {!user && <Link href="/signup" className="nav-cta" onClick={close}>Find a job <span aria-hidden="true">↗</span></Link>}
       </nav>

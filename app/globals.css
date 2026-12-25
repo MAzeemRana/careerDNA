@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
 @import './auth.css';
 
 /* ------------------------------------------------------------------ tokens
@@ -12,6 +11,11 @@
   --line-soft: #ececec;
   --paper: #f4f5f6;
   --white: #fff;
+  /* Surfaces that stay dark in both themes, and the text that sits on them. */
+  --dark-surface: #111;
+  --on-dark: #fff;
+  --on-dark-muted: #a9a9a9;
+  --hint-ink: #173a5e;
 
   --accent: #0b5cad;
   --accent-dark: #084a8c;
@@ -40,8 +44,8 @@
   --space-20: 5rem;
   --space-24: 6rem;
 
-  --sans: 'DM Sans', system-ui, -apple-system, sans-serif;
-  --display: 'Manrope', 'DM Sans', system-ui, sans-serif;
+  --sans: var(--font-sans), system-ui, -apple-system, sans-serif;
+  --display: var(--font-display), var(--font-sans), system-ui, sans-serif;
 
   --step--2: .6875rem;
   --step--1: .8125rem;
@@ -62,6 +66,76 @@
   --ease: cubic-bezier(.2, .8, .2, 1);
   --fast: 140ms;
 }
+
+/* Dark theme. Lighter surfaces carry height instead of shadows, and the accent
+   is desaturated so it does not vibrate against a dark ground. */
+:root[data-theme="dark"] {
+  --ink: #f1f3f5;
+  --ink-2: #c3c8cd;
+  --muted: #9aa1a8;
+  --line: #626c77;
+  --line-soft: #2b323a;
+  --paper: #1b2026;
+  --white: #12161a;
+  --dark-surface: #0d1114;
+  --on-dark: #f5f7f9;
+  --on-dark-muted: #a9b1b9;
+  --hint-ink: #cfe2f6;
+
+  --accent: #7ab6ff;
+  --accent-dark: #9ccbff;
+  --accent-soft: #1c2937;
+  --on-accent: #0b1420;
+
+  --danger: #ff9b9b;
+  --danger-soft: #2c1b1b;
+  --success: #7ee2b0;
+  --success-soft: #14261e;
+  --warning: #f2cf8a;
+  --warning-soft: #2a2317;
+  --warning-line: #4a3d24;
+  --focus: #7ab6ff;
+}
+
+:root[data-theme="dark"] .site-header,
+:root[data-theme="dark"] .site-footer,
+:root[data-theme="dark"] .nav-cta,
+:root[data-theme="dark"] .button-dark,
+:root[data-theme="dark"] .career-banner { color-scheme: dark; }
+:root[data-theme="dark"] .site-header { background: var(--white); border-bottom-color: var(--line); }
+:root[data-theme="dark"] .site-footer { background: #0d1114; }
+:root[data-theme="dark"] .career-banner { background: #0d1114; }
+:root[data-theme="dark"] .button-dark { background: var(--accent); color: var(--on-accent); }
+:root[data-theme="dark"] .button-dark:hover { background: var(--accent-dark); }
+:root[data-theme="dark"] .button-light { background: var(--on-dark); color: #12161a; }
+:root[data-theme="dark"] .job-card { background: var(--white); }
+:root[data-theme="dark"] .job-card:hover { box-shadow: 0 10px 26px rgba(0, 0, 0, .45); }
+:root[data-theme="dark"] .company-avatar { border: 1px solid rgba(255, 255, 255, .14); }
+:root[data-theme="dark"] .search-panel { border-color: var(--line); }
+:root[data-theme="dark"] .skeleton-card {
+  background: linear-gradient(100deg, #232a31 20%, #2c343c 40%, #232a31 60%);
+  background-size: 200% 100%;
+}
+:root[data-theme="dark"] .contact-info { background: #0d1114; }
+:root[data-theme="dark"] .auth-art { background: #0d1114; }
+:root[data-theme="dark"] .account-dropdown { background: var(--paper); }
+:root[data-theme="dark"] .save-toast { background: #e9edf1; color: #12161a; }
+:root[data-theme="dark"] .contact-form input,
+:root[data-theme="dark"] .contact-form textarea { background: transparent; }
+:root[data-theme="dark"] .path-card:hover { color: var(--accent); }
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--ink-2);
+  flex: 0 0 auto;
+}
+.theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
 
 /* -------------------------------------------------------------------- base */
 * { box-sizing: border-box; }
@@ -108,8 +182,8 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline-offs
   left: -9999px;
   top: 0;
   z-index: 100;
-  background: var(--ink);
-  color: var(--white);
+  background: var(--dark-surface);
+  color: var(--on-dark);
   padding: var(--space-3) var(--space-5);
   border-radius: 0 0 var(--radius-md) 0;
   font-weight: 700;
@@ -158,7 +232,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline-offs
 }
 .brand sup { font-family: var(--sans); font-size: var(--step--2); letter-spacing: 0; vertical-align: top; margin-left: 1px; }
 .brand-mark { width: 34px; height: 39px; color: var(--accent); flex: 0 0 auto; }
-.brand-light { color: var(--white); }
+.brand-light { color: var(--on-dark); }
 .brand-light .brand-mark { color: #6eaeff; }
 
 .main-nav {
@@ -410,7 +484,7 @@ main { min-height: 70vh; }
   transition: background var(--fast), color var(--fast), border-color var(--fast);
 }
 .category-tabs button:hover { border-color: var(--ink-2); }
-.category-tabs button.selected { background: var(--ink); border-color: var(--ink); color: var(--white); }
+.category-tabs button.selected { background: var(--ink); border-color: var(--ink); color: var(--on-accent); }
 
 /* ---------------------------------------------------------------- job card */
 .job-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
@@ -554,7 +628,7 @@ main { min-height: 70vh; }
   padding: 0 var(--space-4);
   transition: background var(--fast), color var(--fast), border-color var(--fast);
 }
-.button-dark { border: 0; background: var(--ink); color: var(--white); }
+.button-dark { border: 0; background: var(--ink); color: var(--on-dark); }
 .button-dark:hover { background: var(--accent); }
 .button-light { border: 0; background: var(--white); color: var(--ink); }
 .button-light:hover { background: var(--accent-soft); }
@@ -601,7 +675,7 @@ main { min-height: 70vh; }
 .demo-note p { margin: 0; }
 
 /* ----------------------------------------------------------------- banner */
-.career-banner { background: var(--ink); color: var(--white); }
+.career-banner { background: var(--dark-surface); color: var(--on-dark); }
 .career-banner-inner {
   width: min(100% - var(--gutter) * 2, var(--container));
   min-height: 260px;
@@ -667,7 +741,7 @@ main { min-height: 70vh; }
 .step-list a { color: var(--accent); font-weight: 700; white-space: nowrap; }
 
 /* ----------------------------------------------------------------- footer */
-.site-footer { background: var(--ink); color: var(--white); padding: var(--space-12) 0 var(--space-5); }
+.site-footer { background: var(--dark-surface); color: var(--on-dark); padding: var(--space-12) 0 var(--space-5); }
 .footer-inner {
   width: min(100% - var(--gutter) * 2, var(--container));
   margin-inline: auto;
@@ -678,7 +752,7 @@ main { min-height: 70vh; }
 .footer-inner > div:first-child p { color: #a9a9a9; margin: var(--space-3) 0 0; font-size: var(--step--1); line-height: 1.8; }
 .footer-links { display: flex; justify-content: flex-end; gap: clamp(var(--space-8), 8vw, 6rem); }
 .footer-links > div { display: flex; flex-direction: column; gap: var(--space-2); font-size: var(--step--1); color: #adadad; }
-.footer-links strong { color: var(--white); margin-bottom: var(--space-1); }
+.footer-links strong { color: var(--on-dark); margin-bottom: var(--space-1); }
 .footer-links a { min-height: 32px; display: inline-flex; align-items: center; }
 .footer-links a:hover { color: #8cc0ff; }
 .footer-bottom {
@@ -793,9 +867,17 @@ main { min-height: 70vh; }
   padding: var(--space-3) var(--space-4);
   margin: 0 0 var(--space-4);
   font-size: var(--step--1);
-  color: #173a5e;
+  color: var(--hint-ink);
 }
-.signin-hint a { color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.signin-hint a {
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
 
 .saved-content { margin-bottom: var(--space-20); }
 .saved-content .job-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -988,8 +1070,8 @@ main { min-height: 70vh; }
 .contact-info {
   position: relative;
   overflow: hidden;
-  background: var(--ink);
-  color: var(--white);
+  background: var(--dark-surface);
+  color: var(--on-dark);
   border-radius: var(--radius-sm);
   padding: var(--space-8);
 }
@@ -1022,8 +1104,8 @@ main { min-height: 70vh; }
   left: 50%;
   bottom: var(--space-6);
   transform: translateX(-50%);
-  background: var(--ink);
-  color: var(--white);
+  background: var(--dark-surface);
+  color: var(--on-dark);
   padding: var(--space-3) var(--space-5);
   border-radius: var(--radius-pill);
   font-size: var(--step--1);

@@ -17,11 +17,17 @@ export async function proxy(request) {
     },
   });
 
-  // Refreshing here keeps the session alive for server renders below.
-  await supabase.auth.getUser();
+  // Only refresh when a session token is actually present; otherwise this makes
+  // a needless round-trip to Supabase Auth on every public page view.
+  const hasSession = request.cookies.getAll().some((cookie) => cookie.name.startsWith('sb-') && cookie.name.includes('auth-token'));
+  if (hasSession) await supabase.auth.getUser();
+
   return response;
 }
 
 export const config = {
-  matcher: ['/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|css|js)$).*)'],
+  matcher: [
+    // Pages only — API routes resolve the user themselves via currentUser().
+    '/((?!api|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|css|js|ico)$).*)',
+  ],
 };

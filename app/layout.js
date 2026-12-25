@@ -1,7 +1,11 @@
 import './globals.css';
+import { DM_Sans, Manrope } from 'next/font/google';
 import SiteHeader, { Brand } from '../components/SiteHeader';
 import { AuthProvider } from '../components/AuthProvider';
 import SaveToast from '../components/SaveToast';
+
+const sans = DM_Sans({ subsets: ['latin'], display: 'swap', variable: '--font-sans', weight: ['400', '500', '600', '700'] });
+const display = Manrope({ subsets: ['latin'], display: 'swap', variable: '--font-display', weight: ['500', '600', '700', '800'] });
 
 export const metadata = {
   title: { default: 'RAFA Associates — Find your next right role', template: '%s — RAFA Associates' },
@@ -9,7 +13,9 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
-  return <html lang="en"><body>
+  return <html lang="en" className={`${sans.variable} ${display.variable}`} suppressHydrationWarning><head>
+    <script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem('careerdna-theme');if(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t)document.documentElement.dataset.theme=t}catch(e){}` }}/>
+  </head><body>
     <a className="skip-link" href="#main">Skip to content</a>
     <AuthProvider>
       <SiteHeader/>

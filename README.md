@@ -68,12 +68,25 @@ API routes never branch on the driver themselves.
    supabase db push
    ```
 
-4. Restart the dev server.
+4. Load the sample jobs:
 
-The migration creates `jobs`, `profiles`, `saved_jobs`, `applications`, and
-`contact_messages`, with Row Level Security enabled on every table. Jobs are readable by
-anyone; saved jobs and profiles only by their owner; applications and contact messages
-accept anonymous inserts.
+   ```bash
+   SUPABASE_SERVICE_ROLE_KEY=… npm run db:seed:supabase
+   ```
+
+5. In the Supabase dashboard under **Authentication → URL Configuration**, add
+   `http://localhost:3000/auth/callback` to the redirect URLs so email confirmation
+   and password-reset links land correctly.
+
+6. Restart the dev server.
+
+The migration creates `jobs`, `saved_jobs`, `applications`, and `contact_messages`, with
+Row Level Security enabled on every table. Jobs are readable by anyone; saved jobs only
+by their owner; applications and contact messages accept anonymous inserts.
+
+Job search runs through the `search_jobs()` Postgres function rather than a client-built
+`or()` filter. PostgREST splits that filter on commas, so a query containing one — or a
+crafted value — would otherwise inject extra conditions.
 
 `proxy.js` (Next 16 renamed `middleware.js` to `proxy.js`) refreshes the Supabase session
 cookie on each request.

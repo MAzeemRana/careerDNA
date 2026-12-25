@@ -15,7 +15,7 @@ body:has(.auth-page) main { min-height: 100svh; }
   position: relative;
   overflow: hidden;
   background: #101010;
-  color: var(--white);
+  color: var(--on-dark);
   padding: clamp(var(--space-8), 6vw, var(--space-20));
   display: flex;
   align-items: center;
@@ -144,6 +144,9 @@ body:has(.auth-page) main { min-height: 100svh; }
 }
 .auth-submit:hover { background: var(--accent-dark); }
 .auth-submit:disabled { opacity: .65; cursor: wait; transform: none; }
+
+.auth-forgot { align-self: flex-end; margin-top: calc(var(--space-2) * -1); font-size: var(--step--1); color: var(--accent); font-weight: 700; display: inline-flex; align-items: center; min-height: 32px; }
+.auth-forgot:hover { text-decoration: underline; text-underline-offset: 2px; }
 
 .auth-message { margin: 0; font-size: var(--step--1); border-radius: var(--radius-sm); padding: var(--space-3); line-height: 1.5; }
 .auth-error { background: var(--danger-soft); color: var(--danger); }
