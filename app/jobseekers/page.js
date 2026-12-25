@@ -1,3 +1,40 @@
 import Link from 'next/link';
 import { ArrowRight, Bookmark, Search, Compass } from 'lucide-react';
-export default function JobseekersPage(){return <div className="page-shell info-page"><section className="page-hero compact-hero"><p className="eyebrow">FOR JOBSEEKERS</p><h1>Your career is <em>yours to shape.</em></h1><p>Make your next move with tools and opportunities designed around your potential.</p></section><section className="action-grid"><Link href="/jobs" className="action-tile"><Search/><span className="eyebrow">DISCOVER</span><h2>Find your next role</h2><p>Search opportunities across teams and work styles.</p><span className="action-end">Explore jobs <ArrowRight/></span></Link><Link href="/saved" className="action-tile"><Bookmark/><span className="eyebrow">COLLECT</span><h2>Keep a shortlist</h2><p>Save the roles that feel right and come back when you’re ready.</p><span className="action-end">View saved jobs <ArrowRight/></span></Link><Link href="/career-path" className="action-tile"><Compass/><span className="eyebrow">GROW</span><h2>Explore your path</h2><p>Turn what you’re good at into a clear next step.</p><span className="action-end">Explore career paths <ArrowRight/></span></Link></section></div>}
+
+export const metadata = {
+  title: 'For jobseekers',
+  description: 'Search every opening, keep a shortlist, and apply without an account.',
+};
+
+export default function JobseekersPage() {
+  return <div className="page-shell info-page">
+    <section className="page-hero compact-hero">
+      <p className="eyebrow">For jobseekers</p>
+      <h1>Search, shortlist, apply.</h1>
+      <p>Three things, all free, no account needed until you want your shortlist to follow you.</p>
+    </section>
+    <section className="action-grid">
+      <Link href="/jobs" className="action-tile">
+        <Search aria-hidden="true"/>
+        <span className="eyebrow">Discover</span>
+        <h2>Find your next role</h2>
+        <p>Filter by title, company, place, and work style. Results update as you type.</p>
+        <span className="action-end">Explore jobs <ArrowRight aria-hidden="true"/></span>
+      </Link>
+      <Link href="/saved" className="action-tile">
+        <Bookmark aria-hidden="true"/>
+        <span className="eyebrow">Collect</span>
+        <h2>Keep a shortlist</h2>
+        <p>Bookmark a role and it waits on this device, or on your account once you sign in.</p>
+        <span className="action-end">View saved jobs <ArrowRight aria-hidden="true"/></span>
+      </Link>
+      <Link href="/career-path" className="action-tile">
+        <Compass aria-hidden="true"/>
+        <span className="eyebrow">Grow</span>
+        <h2>Explore your path</h2>
+        <p>Pick a direction and jump straight to the openings that match it.</p>
+        <span className="action-end">Explore career paths <ArrowRight aria-hidden="true"/></span>
+      </Link>
+    </section>
+  </div>;
+}
