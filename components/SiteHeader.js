@@ -15,8 +15,8 @@ export function Brand({ light = false }) {
   return <Link className={`brand${light ? ' brand-light' : ''}`} href="/" aria-label="RAFA Associates home">
     <svg className="brand-mark" viewBox="0 0 42 48" role="img" aria-hidden="true">
       <path d="M8 3c0 12 25 16 25 29 0 6-4 10-10 13M34 3C34 15 9 19 9 32c0 6 4 10 10 13" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round"/>
-      <path d="M12 9h18M9 20h24M9 31h24M13 41h16" stroke="#171717" strokeWidth="3" strokeLinecap="round"/>
-      <path d="M5 4h11M27 44h11" stroke="#1976d2" strokeWidth="4" strokeLinecap="round"/>
+      <path d="M12 9h18M9 20h24M9 31h24M13 41h16" stroke="currentColor" strokeWidth="3" strokeLinecap="round" opacity=".82"/>
+      <path d="M5 4h11M27 44h11" stroke="currentColor" strokeWidth="4" strokeLinecap="round"/>
     </svg>
     <span>RAFA Associates<sup>®</sup></span>
   </Link>;

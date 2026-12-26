@@ -24,6 +24,18 @@ illustration. If the data is sample data, the page says so in the same breath.
 statistics, and a hero image. A job board with eight listings has no social proof to show,
 and inventing it would be a lie. Depth comes from the real data instead.
 
+## Job card
+
+Each card uses only data the database already holds:
+
+- **Featured** — a coloured top edge and an uppercase chip. One signal, not three.
+- **Workplace chip** — Remote / Hybrid / On-site, colour-coded per value.
+- **Relative date** — "Posted last week" rather than a raw ISO date.
+- **Sample badge** — bottom-right, only on `is_demo` rows.
+
+There is no salary bar. An earlier version drew one, but the scale was invented, so the
+bar implied a comparison that didn't exist. The number alone is honest.
+
 ## Tokens
 
 Defined once in `app/globals.css` `:root`. Nothing in a component types a raw hex,

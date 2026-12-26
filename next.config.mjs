@@ -2,6 +2,10 @@
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Hosts allowed to request dev-only assets (HMR, RSC payloads).
+  // TryCloudflare hands out a new random subdomain per run, hence the wildcard.
+  // This is a development convenience only; it has no effect in production.
+  allowedDevOrigins: ['*.trycloudflare.com'],
   async headers() {
     return [{
       source: '/(.*)',
